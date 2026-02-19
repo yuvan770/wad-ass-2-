@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Single File Frames Layout</title>
+  <script type="text/javascript">
+    function loadContent(html) {
+      var frame = document.getElementById("contentFrame");
+      frame.srcdoc = html;
+    }
+
+    function loadHome() {
+      loadContent("<h2>Home</h2><p>Welcome to our shopping website home page.</p>");
+    }
+
+    function loadLogin() {
+      loadContent("<h2>Login</h2><p>Please enter your username and password to log in.</p>");
+    }
+
+    function loadRegistration() {
+      loadContent("<h2>Registration</h2><p>Fill in the registration form to create a new account.</p>");
+    }
+
+    function loadCatalogue() {
+      loadContent("<h2>Catalogue</h2><p>Browse our product catalogue here.</p>");
+    }
+
+    function loadCart() {
+      loadContent("<h2>Cart</h2><p>These are the items currently in your shopping cart.</p>");
+    }
+
+    function loadContact() {
+      loadContent("<h2>Contact Us</h2><p>Contact us at support@example.com for any queries.</p>");
+    }
+
+    function loadService1() {
+      loadContent("<h2>Order Tracking</h2><p>Track the status of your orders here.</p>");
+    }
+
+    function loadService2() {
+      loadContent("<h2>Customer Support</h2><p>Get help from our customer support team.</p>");
+    }
+
+    function loadService3() {
+      loadContent("<h2>Returns and Refunds</h2><p>Learn about our return and refund policies.</p>");
+    }
+
+    function init() {
+      loadHome();
+    }
+  </script>
+</head>
+<body onload="init()">
+
+  <!-- Main table to divide page into 3 rows -->
+  <table border="1" width="100%" height="100%" cellspacing="0" cellpadding="5">
+    <!-- First row: two columns (logo and header) -->
+    <tr height="20%">
+      <td width="25%">
+        <!-- Logo area -->
+        <h2>My Logo</h2>
+      </td>
+      <td>
+        <!-- Website header -->
+        <h1>My Shopping Website</h1>
+      </td>
+    </tr>
+
+    <!-- Second row: five columns with navigation links -->
+    <tr height="10%">
+      <td colspan="2">
+        <table border="1" width="100%" cellspacing="0" cellpadding="5">
+          <tr>
+            <td align="center"><a href="#" onclick="loadHome(); return false;">Home</a></td>
+            <td align="center"><a href="#" onclick="loadLogin(); return false;">Login</a></td>
+            <td align="center"><a href="#" onclick="loadRegistration(); return false;">Registration</a></td>
+            <td align="center"><a href="#" onclick="loadCatalogue(); return false;">Catalogue</a></td>
+            <td align="center">
+              <a href="#" onclick="loadCart(); return false;">Cart</a> |
+              <a href="#" onclick="loadContact(); return false;">Contact Us</a>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+
+    <!-- Third row: two columns (services and bottom-right frame) -->
+    <tr height="70%">
+      <td width="25%" valign="top">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="#" onclick="loadService1(); return false;">Order Tracking</a></li>
+          <li><a href="#" onclick="loadService2(); return false;">Customer Support</a></li>
+          <li><a href="#" onclick="loadService3(); return false;">Return &amp; Refunds</a></li>
+        </ul>
+      </td>
+      <td valign="top">
+        <iframe id="contentFrame" name="contentFrame" width="100%" height="100%" title="Content frame"></iframe>
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>
